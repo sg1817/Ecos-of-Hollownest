@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ecos de Hallownest — Hollow Knight D20</title>
+<meta name="claude:search" content="Site de apoio para o RPG de mesa Hollow Knight D20 — Ecos de Hallownest. Permite criar personagens (espécie, arquétipo, origem, atributos, amuletos e máscara), guardar as fichas e jogar com rolagens de D20, máscaras e Alma. Visual sombrio de Hollow Knight.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+<div id="auth"><div class="card"><h2>Entrar na conta</h2><p class="sub">Crie uma conta rápida para guardar seus personagens.</p>
+<input type="text" id="au" placeholder="Usuário" maxlength="20" autocomplete="username"><input type="password" id="as" placeholder="Senha (mín. 4)" autocomplete="current-password" style="margin-top:8px">
+<div class="row"><button class="btn" id="ent" type="button">Entrar</button><button class="btn" id="reg" type="button">Criar conta</button></div><div class="hint fail" id="aerro"></div></div></div>
+<svg width="0" height="0" style="position:absolute"><symbol id="m" viewBox="0 0 24 28"><path d="M12 1C6 1 2.500 6 2.500 12c0 6 3.500 12 6 14 1 .8 2.200-1.200 3.500-1.200s2.500 2 3.500 1.200c2.500-2 6-8 6-14C21.500 6 18 1 12 1zM7 11c2 0 4 2 4.500 5-3 0-5.500-2-4.500-5zm10 0c1 3-1.500 5-4.500 5 .5-3 2.500-5 4.500-5z" fill-rule="evenodd"/></symbol></svg>
+<header><h1>ECOS DE HALLOWNEST</h1><p>Hollow Knight D20 — crie seu inseto e desça ao reino esquecido</p><div id="conta" class="sub"></div></header>
+<nav>
+<button class="on" data-t="criar">Criar personagem</button>
+<button data-t="fichas">Meus personagens</button>
+<button data-t="mesa">Mesa de jogo</button>
+<button data-t="regras">Regras</button>
+</nav>
+<main>
+
+<section id="criar" class="tab on"><div class="two">
+<div class="card">
+<label class="f" for="nome" style="margin-top:0">1. Nome</label><input type="text" id="nome" maxlength="30" placeholder="Como o reino vai te chamar?">
+<label class="f">2. Máscara (aparência)</label><div class="masksel" id="masksel"></div>
+<label class="f" for="esp">3. Espécie</label><select id="esp"></select>
+<input type="text" id="outra" placeholder="Nome da sua espécie" maxlength="30" style="display:none;margin-top:6px">
+<div class="hint" id="hEsp"></div>
+<label class="f" for="arq">4. Arquétipo</label><select id="arq"></select><div class="hint" id="hArq"></div>
+<label class="f" for="origem">5. Origem</label><select id="origem"></select><div class="hint" id="hOri"></div>
+<label class="f" for="arma">6. Ferrão (arma)</label><select id="arma"></select><div class="hint" id="hArma"></div>
+<label class="f">7. Atributos — role 6d20 para cada um (o último dado é descartado)</label>
+<div class="agrid" id="agrid"></div>
+<div class="row"><button class="btn" id="rolaTudo" type="button">Rolar todos</button><button class="btn" id="limpaA" type="button">Recomeçar</button></div>
+<label class="f">8. Amuletos — <span id="slots">0/3 espaços</span></label><div id="amus"></div>
+<label class="f" for="lore">9. História</label><textarea id="lore" rows="4" maxlength="600" placeholder="Por que você veio a Dirtmouth?"></textarea>
+<div class="row" style="margin-top:16px"><button class="btn" id="salvar" type="button">Criar personagem</button><span class="hint" id="erro" style="color:var(--red)"></span></div>
+</div>
+<div><div class="sub cz">Pré-visualização</div><div class="card" id="prev"></div></div>
+</div></section>
+
+<section id="fichas" class="tab"><div class="grid" id="cards"></div><p class="sub" id="vazio"></p></section>
+
+<section id="mesa" class="tab">
+<p class="sub" id="semChar" style="display:none">Crie um personagem primeiro para jogar.</p>
+<div id="mesaBox">
+<div class="row"><span class="cz">Personagem:</span><select id="sel" style="width:auto;min-width:220px"></select></div>
+<div class="two">
+<div class="card">
+<h2 id="mNome"></h2><div id="xpbox"></div>
+<div class="sub">Máscaras (vida) — clique para ajustar</div><div class="masks" id="masks"></div>
+<div class="sub" style="margin-top:12px">Alma</div><div class="orbs" id="orbs"></div>
+<div class="row"><button class="btn" id="foco">Focar (3 Alma → +2 máscaras)</button><button class="btn" id="acerto">Acertei um ataque (+Alma)</button></div>
+<div class="row"><label>Dano recebido <input type="number" id="dmg" value="1" min="1"></label><button class="btn r" id="dano">Sofrer dano</button></div>
+<div class="row"><button class="btn" id="rodada">Nova rodada</button><button class="btn" id="banco">Descansar no banco</button><span class="pill" id="reacao"></span></div>
+<div class="sub">Defesa: <b id="def"></b> · Esquiva: <b id="esqb"></b></div>
+</div>
+<div class="card">
+<h2>Rolagens</h2>
+<div class="row"><select id="mode" style="width:auto"><option value="n">Normal</option><option value="v">Vantagem</option><option value="d">Desvantagem</option></select>
+</div>
+<div class="row"><button class="btn" id="atk">Atacar</button><button class="btn" id="esq">Esquivar (reação)</button></div>
+<div class="row" id="spells"></div>
+<div class="row"><select id="tPer" style="width:auto"></select><button class="btn" id="teste">Testar</button></div>
+<div class="out" id="out">—</div><div class="log" id="log"></div>
+</div></div></div>
+</section>
+
+<section id="regras" class="tab"><div class="card">
+<h3 style="margin-top:0">Teste básico</h3>
+<p>1d20 + modificador do atributo + proficiência (se treinado; +2 nos níveis 1–4, +3 nos 5–7, +4 nos 8–10) contra uma CD. 20 natural é crítico, 1 natural é falha crítica. Vantagem: 2d20, fica o maior. Desvantagem: o menor.</p>
+<div class="tw"><table><tr><th>Dificuldade</th><th>CD</th></tr><tr><td>Muito fácil</td><td>5</td></tr><tr><td>Fácil</td><td>10</td></tr><tr><td>Moderada</td><td>13</td></tr><tr><td>Difícil</td><td>16</td></tr><tr><td>Muito difícil</td><td>20</td></tr><tr><td>Extrema</td><td>25</td></tr><tr><td>Lendária</td><td>30</td></tr></table></div>
+<h3>Atributos</h3>
+<div class="tw"><table><tr><th>Valor</th><th>3–4</th><th>5–6</th><th>7–8</th><th>9–12</th><th>13–14</th><th>15–16</th><th>17–18</th><th>19–20</th></tr><tr><td>Mod.</td><td>-3</td><td>-2</td><td>-1</td><td>+0</td><td>+1</td><td>+2</td><td>+3</td><td>+4</td></tr></table></div>
+<p>Na criação, role 6d20 para cada atributo, descarte o último dado e some os outros cinco. Soma ÷ 5 (arredondada, entre 3 e 20) é o valor do atributo, que vira modificador pela tabela acima.</p>
+<h3>Combate</h3>
+<p>Por turno: uma ação principal, um deslocamento e uma reação por rodada. <b>Defesa</b> = 10 + Agilidade. <b>Máscaras</b> = 5 + Vigor + 2 × (Nível − 1). <b>Esquiva</b> (reação): 1d20 + Agilidade + proficiência; se superar o ataque, evita o dano. <b>Alma</b>: 5 no máximo; acertar um ataque físico dá +1 (crítico +2). <b>Foco</b>: 3 Alma → +2 máscaras.</p>
+<h3>Níveis e experiência</h3><p>Nível 1 a 10. O mestre concede XP por descobertas, chefes e missões. Níveis 4 e 7 dão +1 ponto de atributo. Cada nível dá +2 máscaras.</p><h3>Amuletos</h3>
+<p>3 espaços no início (até 8 ao longo da campanha). Cada amuleto tem um custo em espaços.</p>
+<h3>Morte</h3>
+<p>Ao cair, você perde o Geo carregado e deixa uma Sombra no local; volta ao último banco e precisa derrotá-la para recuperar o Geo.</p>
+</div></section>
+</main>
+
+<script src="../JS/script.js"></script>
+</body>
+</html>
